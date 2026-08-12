@@ -1,0 +1,40 @@
+# Two services, no shared volume: the archive lives on Pixeldrain, so the only
+# thing these have in common is the credentials and the path they agree on.
+# Either can be restarted, moved or scaled without touching the other.
+
+services:
+  archiver:
+    build: ./archiver
+    image: filianislost-archiver:1.0.0
+    container_name: filianislost-archiver
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # The scheduler runs inside the container, so the host needs no crontab.
+      ARCHIVE_CRON: ${ARCHIVE_CRON:-* * * * *}
+      ARCHIVE_TZ: ${ARCHIVE_TZ:-UTC}
+    # A capture holds the whole 6000x4200 canvas in memory, twice while diffing.
+    mem_limit: 1500m
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
+
+  web:
+    build: ./web
+    image: filianislost-archive-web:1.0.0
+    container_name: filianislost-archive-web
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PORT: 3000
+      # adapter-node sits behind a reverse proxy in the usual deployment.
+      ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:3000}
+    ports:
+      - '${WEB_PORT:-3000}:3000'
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'

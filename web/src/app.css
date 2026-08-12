@@ -1,0 +1,22 @@
+@import 'tailwindcss';
+
+:root {
+	color-scheme: dark;
+}
+
+html,
+body {
+	height: 100%;
+	overscroll-behavior: none;
+}
+
+/* The wall is pixel art. Nothing in this app may resample it on the way to the
+   screen except where we deliberately ask for it. */
+canvas {
+	image-rendering: pixelated;
+	touch-action: none;
+}
+
+input[type='range'] {
+	accent-color: var(--color-amber-400);
+}

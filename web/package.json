@@ -1,0 +1,30 @@
+{
+  "name": "filianislost-archive-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Interactive viewer for the archived filianislost.com wall.",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "node build/index.js",
+    "test": "node --test \"test/**/*.test.js\"",
+    "prepare": "svelte-kit sync || echo ''",
+    "format": "prettier --write .",
+    "lint": "prettier --check ."
+  },
+  "devDependencies": {
+    "@sveltejs/kit": "^2.48.4",
+    "@sveltejs/vite-plugin-svelte": "^5.1.1",
+    "@tailwindcss/vite": "^4.1.16",
+    "prettier": "^3.6.2",
+    "prettier-plugin-svelte": "^3.4.0",
+    "svelte": "^5.43.2",
+    "tailwindcss": "^4.1.16",
+    "vite": "^6.4.0"
+  },
+  "dependencies": {
+    "@sveltejs/adapter-node": "^5.4.0"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "filianislost-archiver",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hourly lossless archiver for the filianislost.com wall, storing snapshots on Pixeldrain.",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "capture": "node src/index.js --once",
+    "verify": "node src/index.js --verify",
+    "audit": "node src/index.js --audit",
+    "backfill": "node src/index.js --backfill",
+    "signals": "node src/index.js --signals",
+    "timelapse": "node src/index.js --timelapse",
+    "test": "node --test \"test/**/*.test.js\""
+  },
+  "dependencies": {
+    "node-cron": "^3.0.3",
+    "sharp": "^0.33.5"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

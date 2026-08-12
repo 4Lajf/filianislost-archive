@@ -1,0 +1,2 @@
+the capturing granuality is one minute but collapse the things to hourlyu intervals by default with options to choose your desired granuality
+On timelapse video allow zooming in when the video is playing and make the space togggle the playback and make the play state explicitly tracked and clearly visible
